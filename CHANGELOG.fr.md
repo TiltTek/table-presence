@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=70244e39a16854a8cfcb514ec816dcf1ab35660fc86d8cb3e0b14d24aef44af7 -->
+<!-- phil-dev source-sha256=f65da82869e3d4a44cf3224b6ce4bf1ae0974ab16d58a0f7b2ac28fe6755e210 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -7,7 +7,18 @@ Tous les changements notables de `tilttek/table-presence` seront consignés dans
 
 Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
 
-## 0.1.0-alpha - 2026-11-28
+## 0.2.0-alpha - 2026-12-18
+
+`View\PresenceView` perd `$version`, et son `toArray()` la clé `version`.
+
+### Sécurité
+
+- `Presence::view()` donnait la version de la table, que chaque battement augmente, y compris ceux d'un membre caché à
+  l'observateur ou qui l'a bloqué : un observateur qui la voyait monter sans que rien de ce qu'on lui montrait ne change
+  savait que ce membre était là. La vue ne contient plus de version ; une page qui doit déceler un changement compare
+  les vues elles-mêmes (audit T-73).
+
+## 0.1.0-alpha - 2026-11-29
 
 ### Ajouté
 
